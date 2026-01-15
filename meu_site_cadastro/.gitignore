@@ -1,0 +1,29 @@
+# .gitignore - Arquivos que NÃO vão para o GitHub
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Banco de dados (NÃO subir dados sensíveis!)
+*.db
+*.sqlite3
+
+# Senhas e chaves
+config.py
+secrets.py
+*.key
+*.pem

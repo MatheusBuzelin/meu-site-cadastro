@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Página Inicial{% endblock %}
+
+{% block content %}
+<div class="header-buttons">
+    <a href="{{ url_for('cadastrar') }}" class="btn btn-adicionar">
+        <i class="fas fa-user-plus"></i> Adicionar Nova Pessoa
+    </a>
+</div>
+
+<h2><i class="fas fa-users"></i> Pessoas Cadastradas</h2>
+
+{% if pessoas %}
+    <table class="tabela-pessoas">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Cidade</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pessoa in pessoas %}
+            <tr>
+                <td>{{ pessoa[0] }}</td>
+                <td>{{ pessoa[1] }}</td>
+                <td>{{ pessoa[2] }}</td>
+                <td>{{ pessoa[3] }}</td>
+                <td>{{ pessoa[4] }}</td>
+                <td>
+                    <a href="{{ url_for('editar', id=pessoa[0]) }}" class="btn btn-editar">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <a href="{{ url_for('excluir', id=pessoa[0]) }}" 
+                       class="btn btn-excluir"
+                       onclick="return confirm('Tem certeza que deseja excluir?')">
+                        <i class="fas fa-trash"></i> Excluir
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div style="text-align: center; padding: 40px;">
+        <i class="fas fa-user-slash" style="font-size: 48px; color: #ccc;"></i>
+        <h3>Nenhuma pessoa cadastrada ainda</h3>
+        <p>Clique em "Adicionar Nova Pessoa" para começar!</p>
+    </div>
+{% endif %}
+
+<div class="stats">
+    <h3><i class="fas fa-chart-bar"></i> Estatísticas</h3>
+    <p>Total de pessoas cadastradas: <strong>{{ pessoas|length }}</strong></p>
+</div>
+{% endblock %}
